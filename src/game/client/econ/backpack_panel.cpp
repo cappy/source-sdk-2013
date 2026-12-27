@@ -3841,15 +3841,18 @@ void CBackpackPanel::OpenInspectModelPanelAndCopyItem( CEconItemView *pItemView 
 	}
 	else
 	{
+		int iPreviewClass = TF_FIRST_NORMAL_CLASS;
 		for ( int iClass = TF_FIRST_NORMAL_CLASS; iClass < TF_LAST_NORMAL_CLASS; ++iClass )
 		{
 			if ( pItemView->GetStaticData()->CanBeUsedByClass( iClass ) )
 			{
-				m_pInspectCosmeticPanel->PreviewItemCopy( iClass, pItemView );
-				m_pInspectCosmeticPanel->SetVisible( true );
+				iPreviewClass = iClass;
 				break;
 			}
 		}
+
+		m_pInspectCosmeticPanel->PreviewItemCopy( iPreviewClass, pItemView );
+		m_pInspectCosmeticPanel->SetVisible( true );
 	}
 }
 
